@@ -57,5 +57,14 @@ resource "aws_cloudfront_distribution_tenant" "cloudfront_distribution_tenants" 
       value = parameter.value.value
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
